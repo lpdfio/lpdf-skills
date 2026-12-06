@@ -24,12 +24,13 @@ jobs:
     permissions:
       contents: read
     steps:
+      # The ref the run was started on, so a branch's dry run uses that branch's script.
       - uses: actions/checkout@v5
-        with:
-          ref: main
 
       - name: Copy the skill and the LICENSE from core
-        run: scripts/copy-skill.sh "${{ inputs.core_ref }}"
+        env:
+          CORE_REF: ${{ inputs.core_ref }}
+        run: scripts/copy-skill.sh "$CORE_REF"
 
   sync:
     if: github.event_name == 'repository_dispatch'
@@ -55,7 +56,9 @@ jobs:
           ref: main
 
       - name: Copy the skill and the LICENSE from core
-        run: scripts/copy-skill.sh "${{ github.event.client_payload.version }}"
+        env:
+          VERSION: ${{ github.event.client_payload.version }}
+        run: scripts/copy-skill.sh "$VERSION"
 
       - name: Mint GitHub App token
         id: app-token
