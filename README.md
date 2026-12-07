@@ -14,8 +14,6 @@ npx skills add lpdfio/lpdf-skills --skill lpdf
 
 Or copy [skills/lpdf](skills/lpdf) into your agent's skills folder, such as `.claude/skills/` for Claude Code. The skill here is the one of the latest Lpdf release.
 
-GitHub Copilot in VS Code has the skill with the [Lpdf extension](https://marketplace.visualstudio.com/items?itemName=lpdfio.lpdf).
-
 ## Docs
 
 [lpdf.io/docs/agent-skill](https://lpdf.io/docs/agent-skill/?utm_campaign=skills&utm_medium=referral&utm_source=readme)
